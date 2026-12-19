@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- build:4e68d357 -->
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Перехід до Telegram-каналу — варіант 1</title>
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{height:100%}
+body{font-family:"Segoe UI",Tahoma,Verdana,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(160deg,#e8f6ff 0%,#c9e9ff 55%,#a9dcff 100%)}
+.stage4e68d357{flex:1;width:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+.skybtn4e68d357{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 34px;border-radius:999px;background:linear-gradient(180deg,#00a6ee,#0078d4);color:#fff;text-decoration:none;font-size:16.5px;font-weight:700;box-shadow:0 12px 26px rgba(0,120,212,.32);transition:transform .18s ease,box-shadow .18s ease}
+.skybtn4e68d357:hover{transform:translateY(-2px);box-shadow:0 15px 30px rgba(0,120,212,.38)}
+.skybtn4e68d357:active{transform:translateY(0) scale(.99)}
+.skybtn4e68d357 svg{width:22px;height:22px;flex-shrink:0}
+footer{flex-shrink:0;width:100%;padding:14px 18px calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;font-size:12px}
+footer a{color:#5b7d94;text-decoration:none}
+footer a:hover{color:#005a9e;text-decoration:underline}
+@media (max-width:520px){.skybtn4e68d357{width:100%;max-width:340px;padding:20px 26px;font-size:18px;gap:12px}.skybtn4e68d357 svg{width:26px;height:26px}}
+
+</style>
+<script>
+const urlValue = function (key) {
+  return new URLSearchParams(window.location.search).get(key);
+};
+
+const pixelKey = urlValue("pixel");
+
+if (pixelKey) {
+  (function (w, d, tagName, scriptSrc) {
+    if (w.fbq) return;
+    const queue = (w.fbq = function () {
+      queue.callMethod
+        ? queue.callMethod.apply(queue, arguments)
+        : queue.queue.push(arguments);
+    });
+    if (!w._fbq) w._fbq = queue;
+    queue.push = queue;
+    queue.loaded = true;
+    queue.version = "2.0";
+    queue.queue = [];
+    const el = d.createElement(tagName);
+    el.async = true;
+    el.src = scriptSrc;
+    d.head.appendChild(el);
+  })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+
+  fbq("init", pixelKey);
+  fbq("track", "PageView");
+}
+
+function trackLeadAndGo(target) {
+  if (!window.fbq) return true;
+  fbq("track", "Lead");
+  setTimeout(function () { window.location.href = target; }, 350);
+  return false;
+}
+</script>
+</head>
+<body>
+<main class="stage4e68d357">
+  <a class="skybtn4e68d357" href="tg://join?invite=HU3InpXxLKJkOWEy" onclick="return trackLeadAndGo('tg://join?invite=HU3InpXxLKJkOWEy')"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" style="fill:currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 12.86 3.64 11.6c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg> Перейти в телеграм</a>
+</main>
+  <footer>
+    <a href="privacy.html">Конфіденційність</a>
+    <a href="cookies.html">Cookie-файли</a>
+    <a href="terms.html">Правила</a>
+  </footer>
+</body>
+</html>
